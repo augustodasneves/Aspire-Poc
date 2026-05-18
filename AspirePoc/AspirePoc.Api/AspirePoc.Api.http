@@ -1,0 +1,6 @@
+@AspirePoc.Api_HostAddress = http://localhost:5156
+
+GET {{AspirePoc.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

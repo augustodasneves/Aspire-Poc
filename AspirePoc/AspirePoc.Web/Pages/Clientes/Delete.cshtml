@@ -1,0 +1,27 @@
+@page "{id:int}"
+@model AspirePoc.Web.Pages.Clientes.DeleteModel
+@{
+    ViewData["Title"] = "Excluir Cliente";
+}
+
+<div class="container mt-4">
+    <h1>Excluir Cliente</h1>
+
+    <p>Confirma a exclusão do cliente abaixo?</p>
+
+    <dl class="row">
+        <dt class="col-sm-2">Nome</dt>
+        <dd class="col-sm-10">@Model.Cliente.Nome</dd>
+
+        <dt class="col-sm-2">Email</dt>
+        <dd class="col-sm-10">@Model.Cliente.Email</dd>
+
+        <dt class="col-sm-2">Telefone</dt>
+        <dd class="col-sm-10">@(Model.Cliente.Telefone ?? "-")</dd>
+    </dl>
+
+    <form method="post">
+        <button type="submit" class="btn btn-danger">Excluir</button>
+        <a class="btn btn-secondary" href="/Clientes">Cancelar</a>
+    </form>
+</div>
