@@ -1,0 +1,12 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY ["AspirePoc.Api/AspirePoc.Api.csproj", "AspirePoc.Api/"]
+COPY ["AspirePoc.ServiceDefaults/AspirePoc.ServiceDefaults.csproj", "AspirePoc.ServiceDefaults/"]
+RUN dotnet restore "AspirePoc.Api/AspirePoc.Api.csproj"
+COPY . .
+RUN dotnet publish "AspirePoc.Api/AspirePoc.Api.csproj" -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "AspirePoc.Api.dll"]

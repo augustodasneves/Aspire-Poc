@@ -33,11 +33,21 @@ app.UseCors(policy =>
 
 app.MapControllers();
 
-// Ensure database is created
-using (var scope = app.Services.CreateScope())
+for (var attempt = 1; attempt <= 10; attempt++)
 {
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    db.Database.EnsureCreated();
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        db.Database.EnsureCreated();
+        break;
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogWarning(ex, "Tentativa {Attempt}/10 - Banco de dados nao esta pronto, aguardando...", attempt);
+        if (attempt == 10) throw;
+        Thread.Sleep(3000);
+    }
 }
 
 app.Run();
